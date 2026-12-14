@@ -30,4 +30,6 @@ jobs:
         if: always()
         with:
           name: ui-reports
-          path: target/surefire-reports
+          path: |
+            target/surefire-reports
+            target/screenshots
