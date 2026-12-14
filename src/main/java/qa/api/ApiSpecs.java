@@ -1,11 +1,8 @@
 package qa.api;
 
-
-
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.http.ContentType;
-
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
 
@@ -34,9 +31,9 @@ public final class ApiSpecs {
     }
 
     public static RequestSpecification authorized(String token) {
-    return new RequestSpecBuilder()
-            .addRequestSpecification(request())
-            .addHeader("Authorization", "Bearer " + token)
-            .build();
-}
+        return new RequestSpecBuilder()
+                .addRequestSpecification(request())
+                .addHeader("Authorization", "Bearer " + token)
+                .build();
+    }
 }

@@ -7,7 +7,7 @@ import org.testng.annotations.Test;
 
 import qa.ui.pages.WebTablesPage;
 
-public class WebTablesTest extends BaseTest{
+public class WebTablesTest extends BaseTest {
 
     @Test
     public void shouldAddValidRecord() {
