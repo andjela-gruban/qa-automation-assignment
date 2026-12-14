@@ -25,12 +25,12 @@ public class AccountTest {
         Credentials userDuplicate = TestData.newUser();
 
         account.createUser(userDuplicate)
-            .then()
-            .statusCode(201);
+                .then()
+                .statusCode(201);
 
         account.createUser(userDuplicate)
-            .then()
-            .statusCode(406)
-            .body("code", equalTo("1204"));
+                .then()
+                .statusCode(406)
+                .body("code", equalTo("1204"));
     }
 }

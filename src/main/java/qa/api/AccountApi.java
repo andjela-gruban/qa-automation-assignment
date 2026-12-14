@@ -12,4 +12,18 @@ public class AccountApi {
                 .body(credentials)
                 .post("/Account/v1/User");
     }
+
+    public Response generateToken(Credentials credentials) {
+        return given()
+                .spec(ApiSpecs.request())
+                .body(credentials)
+                .post("/Account/v1/GenerateToken");
+    }
+
+    public Response deleteUser(String userId, String token) {
+        return given()
+                .spec(ApiSpecs.request())
+                .header("Authorization", "Bearer " + token)
+                .delete("/Account/v1/User/" + userId);
+    }
 }
