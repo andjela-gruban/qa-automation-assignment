@@ -4,7 +4,7 @@ import io.restassured.response.Response;
 
 import static io.restassured.RestAssured.given;
 
-public class AccountClient {
+public class AccountApi {
 
     public Response createUser(Credentials credentials) {
         return given()
