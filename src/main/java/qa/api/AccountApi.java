@@ -26,4 +26,11 @@ public class AccountApi {
                 .header("Authorization", "Bearer " + token)
                 .delete("/Account/v1/User/" + userId);
     }
+
+    public Response getUser(String userId, String token) {
+        return given()
+                .spec(ApiSpecs.request())
+                .header("Authorization", "Bearer " + token)
+                .get("/Account/v1/User/" + userId);
+    }
 }
