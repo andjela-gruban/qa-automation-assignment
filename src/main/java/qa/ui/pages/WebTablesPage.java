@@ -46,16 +46,18 @@ public class WebTablesPage extends BasePage {
     }
 
     public boolean isRowDisplayed(String email) {
-        return isDisplayed(By.xpath("//tbody/tr[td[text()='" + email + "']]"));
+        return isDisplayed(rowLocator(email));
     }
 
     public List<String> getRowValues(String email) {
-        String row = "//tbody/tr[td[text()='" + email + "']]";
-        waitForVisible(By.xpath(row));
-
-        return driver.findElements(By.xpath(row + "/td")).stream()
+        return waitForVisible(rowLocator(email))
+                .findElements(By.tagName("td")).stream()
                 .limit(6)
                 .map(WebElement::getText)
                 .toList();
+    }
+
+    private By rowLocator(String email) {
+        return By.xpath("//tbody/tr[td[text()='" + email + "']]");
     }
 }
