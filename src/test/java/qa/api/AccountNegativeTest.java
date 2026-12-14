@@ -33,7 +33,6 @@ public class AccountNegativeTest {
 
     @Test
     public void shouldNotReadAnotherUsersData() {
-        // A pokušava da vidi podatke korisnika B
         account.getUser(userIdB, userTokenA)
                 .then()
                 .spec(ApiSpecs.error(401, "1200"));
@@ -43,7 +42,6 @@ public class AccountNegativeTest {
     public void shouldNotAddBookToAnotherUser() {
         String isbn = getFirstIsbn();
 
-        // token A, a knjiga se dodaje korisniku B
         bookStore.addBook(userIdB, isbn, userTokenA)
                 .then()
                 .spec(ApiSpecs.error(401, "1200"));

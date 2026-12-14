@@ -22,7 +22,6 @@ public class BookStoreFlowTest {
     public void shouldCreateUser() {
         userId = account.createUser(user)
                 .then()
-                .log().body() // brisi
                 .statusCode(201)
                 .extract().path("userID");
     }
@@ -31,7 +30,6 @@ public class BookStoreFlowTest {
     public void shouldAuthenticateUser() {
         token = account.generateToken(user)
                 .then()
-                .log().body() // brisi
                 .statusCode(200)
                 .body("status", equalTo("Success"))
                 .extract().path("token");
@@ -42,7 +40,6 @@ public class BookStoreFlowTest {
         Response response = bookStore.getBooks();
         response
                 .then()
-                .log().body() // brisi
                 .statusCode(200);
 
         firstIsbn = response.path("books[0].isbn");
@@ -53,7 +50,6 @@ public class BookStoreFlowTest {
     public void shouldAddBook() {
         bookStore.addBook(userId, firstIsbn, token)
                 .then()
-                .log().body() // brisi
                 .statusCode(201);
     }
 
@@ -61,7 +57,6 @@ public class BookStoreFlowTest {
     public void shouldContainAddedBook() {
         account.getUser(userId, token)
                 .then()
-                .log().body() // brisi
                 .statusCode(200)
                 .body("books.isbn", contains(firstIsbn));
     }
@@ -70,7 +65,6 @@ public class BookStoreFlowTest {
     public void shouldReplaceBook() {
         bookStore.replaceBook(userId, firstIsbn, secondIsbn, token)
                 .then()
-                .log().body() // brisi
                 .statusCode(200)
                 .body("books.isbn", contains(secondIsbn));
     }
@@ -79,7 +73,6 @@ public class BookStoreFlowTest {
     public void shouldRemoveBook() {
         bookStore.removeBook(userId, secondIsbn, token)
                 .then()
-                .log().body() // brisi
                 .statusCode(204);
     }
 
@@ -87,7 +80,6 @@ public class BookStoreFlowTest {
     public void shouldNotContainRemovedBook() {
         account.getUser(userId, token)
                 .then()
-                .log().body() // brisi
                 .statusCode(200)
                 .body("books", empty());
     }
@@ -97,7 +89,6 @@ public class BookStoreFlowTest {
         if (token != null) {
             account.deleteUser(userId, token)
                     .then()
-                    .log().status() // brisi
                     .statusCode(204);
             System.out.println("User deleted: " + user.userName());
         }
