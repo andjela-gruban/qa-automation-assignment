@@ -6,11 +6,12 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 
+import qa.ui.UiConfig;
 import qa.ui.WebTableRecord;
 
 public class WebTablesPage extends BasePage {
 
-    private static final String URL = "https://demoqa.com/webtables";
+    private static final String URL = UiConfig.BASE_URL + "/webtables";
     private static final By ADD_BUTTON = By.id("addNewRecordButton");
     private static final By FIRST_NAME = By.id("firstName");
     private static final By LAST_NAME = By.id("lastName");
