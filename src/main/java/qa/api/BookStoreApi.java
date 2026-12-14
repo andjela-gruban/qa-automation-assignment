@@ -10,6 +10,7 @@ public class BookStoreApi {
     public Response getBooks() {
         return given()
                 .spec(ApiSpecs.request())
+                .when()
                 .get("/BookStore/v1/Books");
     }
 
@@ -19,25 +20,25 @@ public class BookStoreApi {
                 "collectionOfIsbns", List.of(Map.of("isbn", isbn)));
 
         return given()
-                .spec(ApiSpecs.request())
-                .header("Authorization", "Bearer " + token)
+                .spec(ApiSpecs.authorized(token))
                 .body(body)
+                .when()
                 .post("/BookStore/v1/Books");
     }
 
     public Response replaceBook(String userId, String oldIsbn, String newIsbn, String token) {
         return given()
-                .spec(ApiSpecs.request())
-                .header("Authorization", "Bearer " + token)
+                .spec(ApiSpecs.authorized(token))
                 .body(Map.of("userId", userId, "isbn", newIsbn))
+                .when()
                 .put("/BookStore/v1/Books/" + oldIsbn);
     }
 
     public Response removeBook(String userId, String isbn, String token) {
         return given()
-                .spec(ApiSpecs.request())
-                .header("Authorization", "Bearer " + token)
+                .spec(ApiSpecs.authorized(token))
                 .body(Map.of("userId", userId, "isbn", isbn))
+                .when()
                 .delete("/BookStore/v1/Book");
     }
 }

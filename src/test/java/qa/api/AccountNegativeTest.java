@@ -36,8 +36,7 @@ public class AccountNegativeTest {
         // A pokušava da vidi podatke korisnika B
         account.getUser(userIdB, userTokenA)
                 .then()
-                .statusCode(401)
-                .body("code", equalTo("1200"));
+                .spec(ApiSpecs.error(401, "1200"));
     }
 
     @Test
@@ -47,8 +46,7 @@ public class AccountNegativeTest {
         // token A, a knjiga se dodaje korisniku B
         bookStore.addBook(userIdB, isbn, userTokenA)
                 .then()
-                .statusCode(401)
-                .body("code", equalTo("1200"));
+                .spec(ApiSpecs.error(401, "1200"));
 
         account.getUser(userIdB, userTokenB)
                 .then()
