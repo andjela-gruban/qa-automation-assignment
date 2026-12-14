@@ -1,5 +1,7 @@
 package qa.ui;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -16,5 +18,16 @@ public class UploadDownloadTest extends BaseTest {
         page.upload(file);
 
         Assert.assertTrue(page.getUploadedPath().endsWith("sample.txt"));
+    }
+
+    @Test
+    public void shouldDownloadFileWithCorrectContent() throws IOException {
+        UploadDownloadPage page = new UploadDownloadPage();
+
+        page.open();
+        byte[] expected = page.getExpectedContent();
+        Path file = page.download();
+
+        Assert.assertEquals(Files.readAllBytes(file), expected);
     }
 }

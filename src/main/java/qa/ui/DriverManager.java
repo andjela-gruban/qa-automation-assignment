@@ -1,16 +1,24 @@
 package qa.ui;
 
+import java.util.Map;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 public final class DriverManager {
     private static WebDriver driver;
 
-    private DriverManager() {}
+    private DriverManager() {
+    }
 
     public static WebDriver getDriver() {
         if (driver == null) {
-            driver = new ChromeDriver();
+            ChromeOptions options = new ChromeOptions();
+            options.setExperimentalOption("prefs", Map.of(
+                    "download.default_directory", UiConfig.DOWNLOAD_DIR.toAbsolutePath().toString(),
+                    "download.prompt_for_download", false));
+            driver = new ChromeDriver(options);
             driver.manage().window().maximize();
         }
         return driver;

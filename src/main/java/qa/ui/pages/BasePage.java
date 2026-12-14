@@ -1,6 +1,8 @@
 package qa.ui.pages;
 
 import java.time.Duration;
+import java.util.function.Function;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -12,16 +14,14 @@ import qa.ui.DriverManager;
 
 public abstract class BasePage {
     protected final WebDriver driver = DriverManager.getDriver();
-    private final WebDriverWait wait =
-            new WebDriverWait(driver, Duration.ofSeconds(10));
+    private final WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
     protected WebElement waitForVisible(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
     protected void click(By locator) {
-        WebElement element =
-                wait.until(ExpectedConditions.elementToBeClickable(locator));
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
         ((JavascriptExecutor) driver)
                 .executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
         element.click();
@@ -40,5 +40,9 @@ public abstract class BasePage {
     protected boolean isDisplayed(By locator) {
         return driver.findElements(locator).stream()
                 .anyMatch(WebElement::isDisplayed);
+    }
+
+    protected <T> T waitUntil(Function<WebDriver, T> condition) {
+        return wait.until(condition);
     }
 }
