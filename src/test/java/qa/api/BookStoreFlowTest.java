@@ -8,7 +8,7 @@ import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
 
-public class BookStoreFlowTest {
+public class BookStoreFlowTest extends BaseApiTest{
 
     private final AccountApi account = new AccountApi();
     private final Credentials user = TestData.newUser();
