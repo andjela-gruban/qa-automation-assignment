@@ -1,20 +1,36 @@
 package qa.ui;
 
+import java.util.List;
+
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 
-public class WebTablesTest {
+import qa.ui.pages.WebTablesPage;
+
+public class WebTablesTest extends BaseTest{
 
     @Test
-    public void shouldOpenWebTablesPage() {
-        DriverManager.getDriver().get("https://demoqa.com/webtables");
+    public void shouldAddValidRecord() {
+        WebTablesPage page = new WebTablesPage();
+        WebTableRecord record = new WebTableRecord(
+                "Ana", "Anic", "ana@example.com", "30", "1000", "QA");
 
-        Assert.assertTrue(DriverManager.getDriver().getCurrentUrl().contains("webtables"));
+        page.open();
+        page.addRecord(record);
+        Assert.assertEquals(page.getRowValues(record.email()), List.of(
+                record.firstName(), record.lastName(), record.age(),
+                record.email(), record.salary(), record.department()));
     }
 
-    @AfterClass(alwaysRun = true)
-    public void closeBrowser() {
-        DriverManager.quitDriver();
+    @Test(dataProvider = "invalidRecords", dataProviderClass = WebTablesData.class)
+    public void shouldNotAddInvalidRecord(String invalidField, WebTableRecord record) {
+        WebTablesPage page = new WebTablesPage();
+
+        page.open();
+        page.addRecord(record);
+
+        Assert.assertTrue(page.isFormOpen(), "Form should stay open");
+        Assert.assertFalse(page.isFieldValid(invalidField), invalidField + " should be invalid");
+        Assert.assertFalse(page.isRowDisplayed(record.email()), "Record should not be added");
     }
 }
