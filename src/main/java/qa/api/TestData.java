@@ -6,7 +6,7 @@ public final class TestData {
     }
 
     public static Credentials newUser() {
-        String userName = "andjela_g_" + System.currentTimeMillis();
+        String userName = "andjela_g_" + System.nanoTime();
         return new Credentials(userName, "Test123!");
     }
 }

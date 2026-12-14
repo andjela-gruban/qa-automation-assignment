@@ -6,17 +6,17 @@ import static io.restassured.RestAssured.given;
 
 public class AccountApi {
 
-    public Response createUser(Credentials credentials) {
+    public Response createUser(Credentials userCredentials) {
         return given()
                 .spec(ApiSpecs.request())
-                .body(credentials)
+                .body(userCredentials)
                 .post("/Account/v1/User");
     }
 
-    public Response generateToken(Credentials credentials) {
+    public Response generateToken(Credentials userCredentials) {
         return given()
                 .spec(ApiSpecs.request())
-                .body(credentials)
+                .body(userCredentials)
                 .post("/Account/v1/GenerateToken");
     }
 
