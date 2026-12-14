@@ -18,6 +18,9 @@ public final class DriverManager {
             options.setExperimentalOption("prefs", Map.of(
                     "download.default_directory", UiConfig.DOWNLOAD_DIR.toAbsolutePath().toString(),
                     "download.prompt_for_download", false));
+            if (Boolean.getBoolean("headless")) {
+                options.addArguments("--headless=new", "--window-size=1920,1080");
+            }
             driver = new ChromeDriver(options);
             driver.manage().window().maximize();
         }
