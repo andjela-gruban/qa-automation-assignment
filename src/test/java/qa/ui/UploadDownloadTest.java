@@ -3,8 +3,10 @@ package qa.ui;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
 import qa.ui.pages.UploadDownloadPage;
 
 public class UploadDownloadTest extends BaseTest {

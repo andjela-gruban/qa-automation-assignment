@@ -1,9 +1,11 @@
 package qa.api;
 
-import io.restassured.response.Response;
-import static io.restassured.RestAssured.given;
 import java.util.List;
 import java.util.Map;
+
+import io.restassured.response.Response;
+
+import static io.restassured.RestAssured.given;
 
 public class BookStoreApi {
 

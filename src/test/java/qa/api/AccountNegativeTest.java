@@ -8,7 +8,7 @@ import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.nullValue;
 
-public class AccountNegativeTest extends BaseApiTest{
+public class AccountNegativeTest extends BaseApiTest {
 
     private final AccountApi account = new AccountApi();
     private final BookStoreApi bookStore = new BookStoreApi();
@@ -104,5 +104,4 @@ public class AccountNegativeTest extends BaseApiTest{
                     .statusCode(204);
         }
     }
-
 }

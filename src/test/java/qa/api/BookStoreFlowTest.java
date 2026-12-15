@@ -1,8 +1,8 @@
 package qa.api;
 
+import io.restassured.response.Response;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
-import io.restassured.response.Response;
 
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
@@ -10,11 +10,12 @@ import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.hasSize;
 
-public class BookStoreFlowTest extends BaseApiTest{
+public class BookStoreFlowTest extends BaseApiTest {
 
     private final AccountApi account = new AccountApi();
-    private final Credentials user = TestData.newUser();
     private final BookStoreApi bookStore = new BookStoreApi();
+
+    private final Credentials user = TestData.newUser();
     private String userId;
     private String token;
     private String firstIsbn;
@@ -94,7 +95,6 @@ public class BookStoreFlowTest extends BaseApiTest{
             account.deleteUser(userId, token)
                     .then()
                     .statusCode(204);
-            System.out.println("User deleted: " + user.userName());
         }
     }
 }
