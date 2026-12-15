@@ -37,7 +37,7 @@ Automated UI and API tests for [demoqa.com](https://demoqa.com).
 - `shouldNotAddBookToAnotherUser`: user A cannot add a book to user B (401, code 1200), and user B's collection stays empty
 - `shouldNotGenerateTokenWithWrongPassword`: a wrong password returns status `Failed` and no token
 
-Every API test checks both the status code and the response body.
+API tests check the status code and, where the response has one, the response body. `DELETE` requests return `204 No Content` without a body, so their result is verified in the next step by reading the user's books.
 
 ## Test analysis and findings
 
@@ -104,7 +104,7 @@ The framework (configuration, API clients, page objects, driver management) is i
 - **Separation of layers.** Tests only describe the scenario and the checks. API requests live in `AccountApi` and `BookStoreApi`, and page interactions live in page objects. Locators are private to their page class.
 - **Centralized configuration.** Base URL, browser, headless mode and timeout are in `config.properties`. `Config` reads them, and any value can be overridden from the command line (`-Dbrowser=firefox`) without changing code.
 - **Reusable API specifications.** `ApiSpecs` has a common request specification (base URL, JSON), an authorized one (Bearer token) and a reusable error response specification (status code + error `code`).
-- **Selenium wrappers and waits.** `BasePage` wraps `click`, `type`, `getText`, `isDisplayed`, `waitForVisible` and `waitUntil`. All of them use explicit waits (`WebDriverWait`); there are no `Thread.sleep` calls or implicit waits.
+- **Selenium wrappers and waits.** `BasePage` wraps `click`, `type`, `getText`, `isDisplayed`, `waitForVisible` and `waitUntil`. Actions and reads use explicit waits (`WebDriverWait`); there are no `Thread.sleep` calls or implicit waits. `isDisplayed` is the exception: it checks the page immediately without waiting, because it is used for negative checks ("the row is not added"), where waiting would only add the full timeout to every passing test.
 - **Stability.** Tests wait for real conditions instead of fixed delays: the form must close before a row is edited, and a downloaded file must be complete (not empty, no Firefox `.part` file) before it is read. In headless mode the window is fixed at 1920×1080, so elements are not hidden behind the page footer.
 - **WebDriver management.** `DriverManager` keeps the driver in a `ThreadLocal`, so every thread has its own browser. Each UI test starts with a fresh browser, which is always closed afterwards, even if taking the screenshot fails.
 - **Test data.** API tests create users with unique names (`System.nanoTime()`), so runs don't affect each other. Invalid Web Tables records come from a TestNG data provider.
