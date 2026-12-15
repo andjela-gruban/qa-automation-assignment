@@ -1,6 +1,5 @@
 package qa.ui.pages;
 
-import java.time.Duration;
 import java.util.function.Function;
 
 import org.openqa.selenium.By;
@@ -11,10 +10,11 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import qa.ui.DriverManager;
+import qa.ui.UiConfig;
 
 public abstract class BasePage {
     protected final WebDriver driver = DriverManager.getDriver();
-    private final WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    private final WebDriverWait wait = new WebDriverWait(driver, UiConfig.TIMEOUT);
 
     protected WebElement waitForVisible(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));

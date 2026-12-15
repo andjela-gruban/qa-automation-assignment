@@ -6,11 +6,13 @@ import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
 
+import qa.Config;
+
 import static org.hamcrest.Matchers.equalTo;
 
 public final class ApiSpecs {
 
-    private static final String BASE_URL = "https://demoqa.com";
+    private static final String BASE_URL = Config.get("base.url");
 
     private ApiSpecs() {
     }

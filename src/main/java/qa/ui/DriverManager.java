@@ -6,6 +6,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import qa.Config;
+
 public final class DriverManager {
     private static WebDriver driver;
 
@@ -18,11 +20,14 @@ public final class DriverManager {
             options.setExperimentalOption("prefs", Map.of(
                     "download.default_directory", UiConfig.DOWNLOAD_DIR.toAbsolutePath().toString(),
                     "download.prompt_for_download", false));
-            if (Boolean.getBoolean("headless")) {
+            boolean headless = Boolean.parseBoolean(Config.get("headless"));
+            if (headless) {
                 options.addArguments("--headless=new", "--window-size=1920,1080");
             }
             driver = new ChromeDriver(options);
-            driver.manage().window().maximize();
+            if (!headless) {
+                driver.manage().window().maximize();
+            }
         }
         return driver;
     }
