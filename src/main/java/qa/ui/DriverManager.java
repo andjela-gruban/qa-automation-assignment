@@ -30,6 +30,10 @@ public final class DriverManager {
         return DRIVER.get();
     }
 
+    public static boolean hasDriver() {
+        return DRIVER.get() != null;
+    }
+
     public static void quitDriver() {
         WebDriver driver = DRIVER.get();
         if (driver != null) {

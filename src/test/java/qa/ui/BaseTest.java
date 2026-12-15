@@ -15,10 +15,13 @@ public abstract class BaseTest {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown(ITestResult result) throws IOException {
-        if (result.getStatus() == ITestResult.FAILURE) {
-            takeScreenshot(result.getName());
+        try {
+            if (result.getStatus() == ITestResult.FAILURE && DriverManager.hasDriver()) {
+                takeScreenshot(result.getName());
+            }
+        } finally {
+            DriverManager.quitDriver();
         }
-        DriverManager.quitDriver();
     }
 
     private void takeScreenshot(String testName) throws IOException {
