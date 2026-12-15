@@ -38,7 +38,17 @@ public class UploadDownloadPage extends BasePage {
         Files.deleteIfExists(file);
 
         click(DOWNLOAD_BUTTON);
-        waitUntil(d -> Files.exists(file));
+        waitUntil(d -> isDownloaded(file));
         return file;
+    }
+
+    private static boolean isDownloaded(Path file) {
+        try {
+            return Files.exists(file)
+                    && Files.size(file) > 0
+                    && !Files.exists(Path.of(file + ".part"));
+        } catch (IOException e) {
+            return false;
+        }
     }
 }
