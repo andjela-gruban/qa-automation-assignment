@@ -7,6 +7,8 @@ import io.restassured.response.Response;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+import static org.hamcrest.Matchers.hasSize;
 
 public class BookStoreFlowTest extends BaseApiTest{
 
@@ -40,7 +42,8 @@ public class BookStoreFlowTest extends BaseApiTest{
         Response response = bookStore.getBooks();
         response
                 .then()
-                .statusCode(200);
+                .statusCode(200)
+                .body("books", hasSize(greaterThanOrEqualTo(2)));
 
         firstIsbn = response.path("books[0].isbn");
         secondIsbn = response.path("books[1].isbn");
@@ -50,7 +53,8 @@ public class BookStoreFlowTest extends BaseApiTest{
     public void shouldAddBook() {
         bookStore.addBook(userId, firstIsbn, token)
                 .then()
-                .statusCode(201);
+                .statusCode(201)
+                .body("books.isbn", contains(firstIsbn));
     }
 
     @Test(dependsOnMethods = "shouldAddBook")
