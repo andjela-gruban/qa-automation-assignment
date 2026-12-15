@@ -57,6 +57,7 @@ public class WebTablesPage extends BasePage {
     }
 
     public void editEmail(String currentEmail, String newEmail) {
+        waitUntil(ExpectedConditions.invisibilityOfElementLocated(SUBMIT_BUTTON));
         click(editButtonLocator(currentEmail));
         type(EMAIL, newEmail);
         click(SUBMIT_BUTTON);
