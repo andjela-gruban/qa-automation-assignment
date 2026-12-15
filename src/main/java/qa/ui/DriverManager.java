@@ -11,28 +11,30 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 import qa.Config;
 
 public final class DriverManager {
-    private static WebDriver driver;
+    private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
 
     private DriverManager() {
     }
 
     public static WebDriver getDriver() {
-        if (driver == null) {
+        if (DRIVER.get() == null) {
             String browser = Config.get("browser");
             boolean headless = Boolean.parseBoolean(Config.get("headless"));
 
-            driver = createDriver(browser, headless);
+            WebDriver driver = createDriver(browser, headless);
             if (!headless) {
                 driver.manage().window().maximize();
             }
+            DRIVER.set(driver);
         }
-        return driver;
+        return DRIVER.get();
     }
 
     public static void quitDriver() {
+        WebDriver driver = DRIVER.get();
         if (driver != null) {
             driver.quit();
-            driver = null;
+            DRIVER.remove();
         }
     }
 
