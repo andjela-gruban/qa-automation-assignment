@@ -1,5 +1,6 @@
 package qa.api;
 
+import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.http.ContentType;
@@ -22,6 +23,7 @@ public final class ApiSpecs {
                 .setBaseUri(BASE_URL)
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
+                .addFilter(new AllureRestAssured())
                 .build();
     }
 
