@@ -5,6 +5,7 @@ import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import qa.ui.UiConfig;
 import qa.ui.WebTableRecord;
@@ -20,12 +21,27 @@ public class WebTablesPage extends BasePage {
     private static final By SALARY = By.id("salary");
     private static final By DEPARTMENT = By.id("department");
     private static final By SUBMIT_BUTTON = By.id("submit");
+    private static final By CLOSE_BUTTON = By.cssSelector(".modal button[aria-label='Close']");
+    private static final String ROW_XPATH = "//tbody/tr[td[text()='%s']]";
+
+    private static By rowLocator(String email) {
+        return By.xpath(ROW_XPATH.formatted(email));
+    }
+
+    private static By editButtonLocator(String email) {
+        return By.xpath(ROW_XPATH.formatted(email) + "//span[@title='Edit']");
+    }
 
     public void open() {
         driver.get(URL);
     }
 
     public void addRecord(WebTableRecord record) {
+        fillForm(record);
+        click(SUBMIT_BUTTON);
+    }
+
+    public void fillForm(WebTableRecord record) {
         click(ADD_BUTTON);
         type(FIRST_NAME, record.firstName());
         type(LAST_NAME, record.lastName());
@@ -33,6 +49,16 @@ public class WebTablesPage extends BasePage {
         type(AGE, record.age());
         type(SALARY, record.salary());
         type(DEPARTMENT, record.department());
+    }
+
+    public void closeForm() {
+        click(CLOSE_BUTTON);
+        waitUntil(ExpectedConditions.invisibilityOfElementLocated(SUBMIT_BUTTON));
+    }
+
+    public void editEmail(String currentEmail, String newEmail) {
+        click(editButtonLocator(currentEmail));
+        type(EMAIL, newEmail);
         click(SUBMIT_BUTTON);
     }
 
@@ -56,9 +82,5 @@ public class WebTablesPage extends BasePage {
                 .limit(6)
                 .map(WebElement::getText)
                 .toList();
-    }
-
-    private By rowLocator(String email) {
-        return By.xpath("//tbody/tr[td[text()='" + email + "']]");
     }
 }
