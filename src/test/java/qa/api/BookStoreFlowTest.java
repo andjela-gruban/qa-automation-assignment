@@ -39,6 +39,14 @@ public class BookStoreFlowTest extends BaseApiTest {
     }
 
     @Test(dependsOnMethods = "shouldAuthenticateUser")
+    public void shouldBeAuthorized() {
+        account.isAuthorized(user)
+                .then()
+                .statusCode(200)
+                .body(equalTo("true"));
+    }
+
+    @Test(dependsOnMethods = "shouldBeAuthorized")
     public void shouldGetBooks() {
         Response response = bookStore.getBooks();
         response

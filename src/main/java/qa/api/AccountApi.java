@@ -22,6 +22,14 @@ public class AccountApi {
                 .post("/Account/v1/GenerateToken");
     }
 
+    public Response isAuthorized(Credentials userCredentials) {
+        return given()
+                .spec(ApiSpecs.request())
+                .body(userCredentials)
+                .when()
+                .post("/Account/v1/Authorized");
+    }
+
     public Response deleteUser(String userId, String token) {
         return given()
                 .spec(ApiSpecs.authorized(token))
